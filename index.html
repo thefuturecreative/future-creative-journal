@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Future Creative — A Living Journal</title>
+  <meta name="description" content="A living journal of how DMD 2030 students at the University of Connecticut envision the future of human creativity in the age of AI.">
+
+  <!-- Typography: IBM Plex Sans + IBM Plex Mono, self-hosted in assets/fonts -->
+  <link rel="stylesheet" href="css/fonts.css?v=1.0.0">
+  <link rel="stylesheet" href="css/base.css?v=1.0.0">
+  <link rel="stylesheet" href="css/app.css?v=1.0.0">
+  <link rel="stylesheet" href="css/publication.css?v=1.0.0">
+</head>
+<body data-view="form">
+
+  <a class="skip-link" href="#journal-form">Skip to the form</a>
+
+  <header class="appbar">
+    <div class="appbar__brand">
+      <span class="appbar__title">The Future Creative</span>
+      <span class="appbar__course">DMD 2030</span>
+    </div>
+
+    <div class="progress" id="progress" role="progressbar" aria-label="Required sections completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="progress__label">Progress <b id="progress-count">0 of 19</b></span>
+      <span class="progress__track"><span class="progress__fill" id="progress-fill"></span></span>
+    </div>
+
+    <div class="appbar__actions">
+      <button type="button" class="btn btn--ghost" id="btn-example" data-icon="bookOpen"><span class="btn__text">Load example</span></button>
+      <button type="button" class="btn btn--ghost" id="btn-reset" data-icon="rotateCcw"><span class="btn__text">Reset</span></button>
+      <button type="button" class="btn btn--secondary" id="btn-json" data-icon="braces"><span class="btn__text">Export data</span></button>
+      <button type="button" class="btn btn--primary" id="btn-pdf" data-icon="fileDown"><span class="label-full">Generate PDF</span><span class="label-short">PDF</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ============ FORM ============ -->
+    <section class="pane pane--form" id="pane-form" aria-label="Submission form">
+      <div class="form-wrap">
+        <div class="intro">
+          <p class="intro__eyebrow" id="intro-eyebrow"></p>
+          <h1 class="intro__title">The Future Creative</h1>
+          <p class="intro__subtitle">A Living Journal of Human Creativity in the Age of AI</p>
+          <p class="intro__text" id="intro-text"></p>
+          <blockquote class="intro__question">
+            <span>The question behind every page</span>
+            <p id="intro-question"></p>
+          </blockquote>
+        </div>
+
+        <nav class="snav" id="section-nav" aria-label="Form sections and completion"></nav>
+
+        <form id="journal-form" class="journal-form" novalidate></form>
+
+        <div class="form-end">
+          <p class="form-end__save" id="save-status" aria-live="polite">Your work is saved automatically on this device.</p>
+          <p class="form-end__privacy">Nothing you write is sent anywhere. Responses stay in this browser until you export them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREVIEW ============ -->
+    <section class="pane pane--preview" id="pane-preview" aria-label="Live publication preview">
+      <div class="preview-bar">
+        <span class="preview-bar__label"><span class="live-dot" aria-hidden="true"></span><span class="preview-bar__long">Live preview · </span>US Letter</span>
+        <div class="pageswitch" id="page-switch" role="group" aria-label="Pages to preview">
+          <button type="button" data-show-page="1" aria-pressed="true">Page 1</button>
+          <button type="button" data-show-page="2" aria-pressed="false">Page 2</button>
+          <button type="button" data-show-page="both" aria-pressed="false">Both</button>
+        </div>
+        <span class="preview-bar__warn" id="overflow-warning" hidden>Some text does not fit the page</span>
+        <button type="button" class="btn btn--ghost btn--small" id="btn-zoom" data-icon="maximize"><span id="btn-zoom-label">Fit width</span></button>
+      </div>
+      <div class="preview-stage" id="preview-stage">
+        <div class="page-scaler" id="page-scaler">
+          <div class="pubs" id="pubs" data-showing="1">
+            <article class="pub pub--p1" id="publication" data-page="1" aria-label="Page 1: Envisioning the Future"></article>
+            <article class="pub pub--p2" id="publication-2" data-page="2" aria-label="Page 2: Visualizing the Future"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile: switch between form and preview -->
+  <nav class="viewswitch" aria-label="Switch view">
+    <button type="button" data-view-btn="form" data-icon="pen" aria-pressed="true"><span>Write</span></button>
+    <button type="button" data-view-btn="preview" data-icon="eye" aria-pressed="false"><span>Preview</span></button>
+  </nav>
+
+  <dialog class="dialog" id="dialog" aria-modal="true"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=1.0.0"></script>
+  <script src="js/icons.js?v=1.0.0"></script>
+  <script src="js/color.js?v=1.0.0"></script>
+  <script src="js/state.js?v=1.0.0"></script>
+  <script src="js/media.js?v=1.0.0"></script>
+  <script src="js/ui.js?v=1.0.0"></script>
+  <script src="js/form.js?v=1.0.0"></script>
+  <script src="js/preview.js?v=1.0.0"></script>
+  <script src="js/export.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>
